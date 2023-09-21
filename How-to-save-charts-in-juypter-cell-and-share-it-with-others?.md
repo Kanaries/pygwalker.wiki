@@ -26,6 +26,8 @@ Saving configurations in a local JSON file is the most recommended method due to
 
 2. **Save Your Charts**
     Once you've finished exploring your data, you'll notice a "save" button within the `pygwalker` interface. Click on it. This action will save the current state of your visualizations to the specified JSON file.
+![image](https://github.com/Kanaries/pygwalker/assets/22167673/13f35a38-a932-4754-af4e-1aa06f6cadb9)
+
 
 3. **Re-using and Sharing**
     To revisit your saved configurations, simply load the JSON file. Moreover, if you intend to share your notebook, don't forget to include the JSON file for a complete experience.
@@ -36,9 +38,12 @@ If you're keen on avoiding additional files, this method lets you store the conf
 
 1. **Export Configuration Code**
     Once you've set up and finished your visualization, locate and click on the `export code` button in the `pygwalker` interface. This action will generate a code snippet representing your current visualization setup.
+![image](https://github.com/Kanaries/pygwalker/assets/22167673/a432c88a-c02c-475f-9217-9d761a18ad5e)
 
 2. **Store the Configuration in the Notebook**
     Copy the generated code snippet and use it as the specification in the `spec` parameter:
+![image](https://github.com/Kanaries/pygwalker/assets/22167673/e599558f-081e-4a7e-bd80-9908fdc08a4a)
+
 
     ```python
     import pygwalker as pyg
@@ -46,6 +51,9 @@ If you're keen on avoiding additional files, this method lets you store the conf
     ```
 
     Replace `<graphic-walker spec>` with the copied code.
+
+![image](https://github.com/Kanaries/pygwalker/assets/22167673/f127cd08-5892-46d8-aa3e-0dff6f7f74e7)
+
 
 ---
 
