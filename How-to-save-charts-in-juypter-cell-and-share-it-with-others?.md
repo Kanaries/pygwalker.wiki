@@ -1,12 +1,53 @@
-After we explore our data visually with pygwalker, it can be very helpful to save those charts in the notebook cell for future usage or sharing.
+Your tutorial gives a good introduction on how to store visualizations with pygwalker. I'll provide some additional tips to make it more comprehensive and user-friendly:
 
-To achieve it, you need to learn more about params: `spec`
+---
 
-## Method 1: Save charts with a local JSON file (recommanded)
-The recommended way to save the charts of pygwalker is to attach a local json file to allow pygwalker to save all configurations in that file.
+**Storing Visualizations with Pygwalker**
+
+Using the `pygwalker` library for data exploration provides an interactive way to view and analyze data. However, storing these visualizations is essential for future references, presentations, or sharing with peers. Let's walk through two methods to save your `pygwalker` charts.
+
+### Prerequisites
+Before we begin, ensure that you've properly installed the `pygwalker` library. If not, you can install it using `pip`:
+```bash
+pip install pygwalker
 ```
-import pygwalker as pyg
-walker = pyg.walk(df=df, spec="./my_charts.json")
-```
 
-If the spec is set as a local JSON file, you can see a "save" button in the pygwalker's interface. Click the save button after you finished exploration. pygwalker will write all its state into that file. And when you restart the notebook, the charts will be still there. Remember when you share the notebook with other, please share the json file together.
+### Method 1: Save charts with a local JSON file (recommended)
+
+Saving configurations in a local JSON file is the most recommended method due to its convenience and portability.
+
+1. **Initialize the Walker with a JSON Spec**
+    Begin by pointing `pygwalker` to a local JSON file to which it can save its configurations:
+
+    ```python
+    import pygwalker as pyg
+    walker = pyg.walk(df=df, spec="./my_charts.json")
+    ```
+
+2. **Save Your Charts**
+    Once you've finished exploring your data, you'll notice a "save" button within the `pygwalker` interface. Click on it. This action will save the current state of your visualizations to the specified JSON file.
+
+3. **Re-using and Sharing**
+    To revisit your saved configurations, simply load the JSON file. Moreover, if you intend to share your notebook, don't forget to include the JSON file for a complete experience.
+
+### Method 2: Save charts with specification code
+
+If you're keen on avoiding additional files, this method lets you store the configuration directly within your code.
+
+1. **Export Configuration Code**
+    Once you've set up and finished your visualization, locate and click on the `export code` button in the `pygwalker` interface. This action will generate a code snippet representing your current visualization setup.
+
+2. **Store the Configuration in the Notebook**
+    Copy the generated code snippet and use it as the specification in the `spec` parameter:
+
+    ```python
+    import pygwalker as pyg
+    walker = pyg.walk(df=df, spec="<graphic-walker spec>")
+    ```
+
+    Replace `<graphic-walker spec>` with the copied code.
+
+---
+
+**Conclusion**
+Both methods have their advantages. Using a local JSON file keeps your notebook clean and makes it easier to manage complex configurations. On the other hand, storing the specification directly in the notebook ensures everything is in one place. Choose the method that best suits your needs and happy data exploring!
