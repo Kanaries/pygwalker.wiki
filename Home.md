@@ -1,3 +1,3 @@
 Welcome to the pygwalker wiki!
 
-[FAQ]()
+[FAQ](https://github.com/Kanaries/pygwalker/wiki/FAQ)
