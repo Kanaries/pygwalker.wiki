@@ -21,3 +21,5 @@ conn = Connector(
 )
 walker = pyg.walk(conn)
 ```
+
+Read [PyGWalker + Snowflake doc](https://docs.kanaries.net/pygwalker/api-reference/snowflake) in kanaries official document website.
