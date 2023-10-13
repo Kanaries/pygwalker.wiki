@@ -1,5 +1,3 @@
-Your tutorial gives a good introduction on how to store visualizations with pygwalker. I'll provide some additional tips to make it more comprehensive and user-friendly:
-
 You can check a tutorial ipynb file [here](https://github.com/ObservedObserver/pygwalker-tutorials)
 
 ---
