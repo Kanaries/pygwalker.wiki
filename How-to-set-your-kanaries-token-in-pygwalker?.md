@@ -1,0 +1,38 @@
+Here are three ways to set you api key.
+
+
+### By invoking pygwalker conifg command(recommend)
+
+```bash
+pygwalker config --set kanaries_token=your_api_key
+```
+
+### By setting your local environment variable
+
+variable name: `KANARIES_API_KEY`
+
+* macos / linux
+
+  ```bash
+  echo 'export KANARIES_API_KEY="your api key"' >> ~/.zshrc
+  ```
+
+  or
+
+  ```bash
+  echo 'export KANARIES_API_KEY="your api key"' >> ~/. bash_profile
+  ```
+
+* windows
+
+  ```bash
+  setx KANARIES_API_KEY “<your api key>”
+  ```
+
+### By invoking pygwalker function
+
+```python
+from pygwalker import GlobalVarManager
+
+GlobalVarManager.set_kanaries_api_key("your api key")
+```
