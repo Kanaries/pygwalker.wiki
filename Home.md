@@ -4,7 +4,7 @@ Welcome to the pygwalker wiki!
 
 ## Document
 
-* [use new api of pygwalker in streamlit](https://github.com/Kanaries/pygwalker/wiki/About-PyGWalker-0.3.8)
+* [Use new api of pygwalker in streamlit](https://github.com/Kanaries/pygwalker/wiki/About-PyGWalker-0.3.8)
 * [How to set your privacy configuration](https://github.com/Kanaries/pygwalker/wiki/How-to-set-your-privacy-configuration-(version--=-0.3.10)%3F)
 
 ## community resources
