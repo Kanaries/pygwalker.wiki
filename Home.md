@@ -7,6 +7,7 @@ Welcome to the pygwalker wiki!
 * [Use new api of pygwalker in streamlit](https://github.com/Kanaries/pygwalker/wiki/About-PyGWalker-0.3.8)
 * [How to set your privacy configuration?](https://github.com/Kanaries/pygwalker/wiki/How-to-set-your-privacy-configuration-(version--=-0.3.10)%3F)
 * [How to set your kanaries token in pygwalker?](https://github.com/Kanaries/pygwalker/wiki/How-to-set-your-kanaries-token-in-pygwalker%3F)
+* [Use pygwalker in gradio](https://github.com/Kanaries/pygwalker/wiki/Use-pygwalker-in-graido)
 
 ## community resources
 * [Top 10 growing data visualization libraries in Python in 2023](https://docs.kanaries.net/articles/top10-dataviz-in-python)
