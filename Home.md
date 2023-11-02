@@ -4,7 +4,8 @@ Welcome to the pygwalker wiki!
 
 ## Document
 
-[use new api of pygwalker in streamlit](https://github.com/Kanaries/pygwalker/wiki/About-PyGWalker-0.3.8)
+* [use new api of pygwalker in streamlit](https://github.com/Kanaries/pygwalker/wiki/About-PyGWalker-0.3.8)
+* [How to set your privacy configuration](https://github.com/Kanaries/pygwalker/wiki/How-to-set-your-privacy-configuration-(version--=-0.3.10)%3F)
 
 ## community resources
-[Top 10 growing data visualization libraries in Python in 2023](https://docs.kanaries.net/articles/top10-dataviz-in-python)
+* [Top 10 growing data visualization libraries in Python in 2023](https://docs.kanaries.net/articles/top10-dataviz-in-python)
