@@ -36,3 +36,7 @@ from pygwalker import GlobalVarManager
 
 GlobalVarManager.set_kanaries_api_key("your api key")
 ```
+
+### Ohter
+
+About how to get kanaries token, please refer it: [How to get api key of kanaries?](https://github.com/Kanaries/pygwalker/wiki/How-to-get-api-key-of-kanaries%3F)
