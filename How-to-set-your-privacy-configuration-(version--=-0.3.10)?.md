@@ -57,14 +57,9 @@ print(GlobalVarManager.privacy)
 
 ## Pygwalker config command tool
 
-* get help
-
 ```bash
-pygwalker config --help
-```
+$ pygwalker config --help
 
-* output
-```bash
 usage: pygwalker config [-h] [--set [key=value ...]] [--reset [key ...]] [--reset-all] [--list]
 
 Modify configuration file. (default: /Users/douding/Library/Application Support/pygwalker/config.json) 
