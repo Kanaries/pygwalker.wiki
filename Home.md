@@ -5,7 +5,7 @@ Welcome to the pygwalker wiki!
 ## Document
 
 * [Use new api of pygwalker in streamlit](https://github.com/Kanaries/pygwalker/wiki/About-PyGWalker-0.3.8)
-* [How to set your privacy configuration?](https://github.com/Kanaries/pygwalker/wiki/How-to-set-your-privacy-configuration-(version--=-0.3.10)%3F)
+* [How to set your privacy configuration?](https://github.com/Kanaries/pygwalker/wiki/How-to-set-your-privacy-configuration%3F)
 * [How to set your kanaries token in pygwalker?](https://github.com/Kanaries/pygwalker/wiki/How-to-set-your-kanaries-token-in-pygwalker%3F)
 * [Use pygwalker in gradio](https://github.com/Kanaries/pygwalker/wiki/Use-pygwalker-in-graido)
 * [Use cloud config in pygwalker to save your spec](https://github.com/Kanaries/pygwalker/wiki/Use-cloud-config-in-pygwalker-to-save-your-spec)
