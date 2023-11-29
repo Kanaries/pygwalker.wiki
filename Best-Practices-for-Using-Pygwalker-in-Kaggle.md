@@ -1,3 +1,5 @@
+> Pygwalker>=0.3.17
+
 In the Kaggle notebook, it is quite painful to have two different sessions reading and writing to the same file.
 
 In the past, users import Pygwalker to generate their charts in Kaggle. When users saved their notebooks, they found that their charts disappeared. This is because Pygwalker requires a file to save the user's chart configurations, and performing this operation smoothly in Kaggle is not possible.
