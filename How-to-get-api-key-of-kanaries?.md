@@ -5,17 +5,11 @@ kanaries's official website: [https://kanaries.net/home](https://kanaries.net/ho
 ![1](https://github.com/Kanaries/pygwalker/assets/28337703/cb0db998-a8a7-4002-82b1-33e0c455becc)
 
 
-## 2. Go user space page
+## 2. Go user api key manager page
 
-![2](https://github.com/Kanaries/pygwalker/assets/28337703/db83a4b8-f35f-43e0-ab1e-d4ebef329c65)
+page url: https://kanaries.net/home/portal/apikey
 
-## 3. Go your personal workspace
-
-![3](https://github.com/Kanaries/pygwalker/assets/28337703/496d4598-8b18-4875-8b72-37ad56cf288f)
-
-## 4. Create new api key
-
-![4](https://github.com/Kanaries/pygwalker/assets/28337703/9627ffef-566e-4bf6-8f5d-5ad9330b88d0)
+![2](https://github.com/Kanaries/pygwalker/assets/28337703/9627ffef-566e-4bf6-8f5d-5ad9330b88d0)
 
 
 ## Others
