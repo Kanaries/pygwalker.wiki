@@ -12,6 +12,7 @@ Welcome to the pygwalker wiki!
 * [How to get api key of kanaries?](https://github.com/Kanaries/pygwalker/wiki/How-to-get-api-key-of-kanaries%3F)
 * [How to cancel showing cloud tools?](https://github.com/Kanaries/pygwalker/wiki/How-to-cancel-showing-cloud-tools%3F)
 * [How to export your current chart data to a dataframe?](https://github.com/Kanaries/pygwalker/wiki/How-to-export-your-current-chart-data-to-a-dataframe%3F)
+* [Best Practices for Using Pygwalker in Kaggle](https://github.com/Kanaries/pygwalker/wiki/Best-Practices-for-Using-Pygwalker-in-Kaggle)
 
 ## community resources
 * [Top 10 growing data visualization libraries in Python in 2023](https://docs.kanaries.net/articles/top10-dataviz-in-python)
