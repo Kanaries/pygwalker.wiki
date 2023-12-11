@@ -5,7 +5,7 @@ Now pygwalker allows you to publish your charts to cloud with one click, and you
 For now, you need to install the beta version of pygwalker with `--pre`
 
 ```bash
-pip install --pre pygwalker
+pip install --pre --upgrade pygwalker
 ```
 
 ### Operation Process On The UI
