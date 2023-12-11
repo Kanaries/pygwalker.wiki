@@ -18,6 +18,7 @@ Welcome to the pygwalker wiki!
 * [How to set your kanaries token in pygwalker?](https://github.com/Kanaries/pygwalker/wiki/How-to-set-your-kanaries-token-in-pygwalker%3F)
 * [Use cloud config in pygwalker to save your spec](https://github.com/Kanaries/pygwalker/wiki/Use-cloud-config-in-pygwalker-to-save-your-spec)
 * [How to get api key of kanaries?](https://github.com/Kanaries/pygwalker/wiki/How-to-get-api-key-of-kanaries%3F)
+* [How to upload your pygwalker charts to kanaries cloud and share others?](https://github.com/Kanaries/pygwalker/wiki/How-to-upload-your-pygwalker-charts-to-kanaries-cloud-and-share-others%3F)
 
 ## community resources
 * [Top 10 growing data visualization libraries in Python in 2023](https://docs.kanaries.net/articles/top10-dataviz-in-python)
