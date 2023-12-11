@@ -1,4 +1,7 @@
 > This is beta feature(pygwalker >= 0.3.18)
+### Install Pygwalker
+
+`pip install --pre pygwalker`
 
 ### Operation Process On The UI
 
