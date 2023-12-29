@@ -1,6 +1,12 @@
 Here are three ways to set you api key.
 
 
+### By login-cli to login in local(recommend, pygwalker >= 0.3.20)
+
+```bash
+pygwalker login
+```
+
 ### By invoking pygwalker conifg command(recommend)
 
 ```bash
