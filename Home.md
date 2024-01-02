@@ -21,5 +21,9 @@ Welcome to the pygwalker wiki!
 * [How to upload your pygwalker charts to kanaries cloud and share others?](https://github.com/Kanaries/pygwalker/wiki/How-to-upload-your-pygwalker-charts-to-kanaries-cloud-and-share-others%3F)
 * [How to upload your dataset to kanaries cloud?](https://github.com/Kanaries/pygwalker/wiki/How-to-upload-your-dataset-to-kanaries-cloud%3F)
 
+### Other Pygwalker Tools
+
+* [Pygwalker Tools ‐ Metrics Template](https://github.com/Kanaries/pygwalker/wiki/Pygwalker-Tools-%E2%80%90--Metrics-Template)
+
 ## community resources
 * [Top 10 growing data visualization libraries in Python in 2023](https://docs.kanaries.net/articles/top10-dataviz-in-python)
