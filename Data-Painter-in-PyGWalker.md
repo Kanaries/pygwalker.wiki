@@ -1,5 +1,7 @@
 Data painter is a new way to interact with data, it allows you to transform, clean your data with a brush tool.
 
+Online notebook tutorial: https://data-painter-tutorial.pygwalker.kanaries.io/
+
 
 ## Use Painter to clean data
 
