@@ -1,7 +1,7 @@
 ### Install dependencies
 
 ```bash
-pip install --pre "pygwalker>=0.3.10"
+pip install pygwalker
 pip install gradio
 pip install pandas
 ```
