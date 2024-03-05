@@ -18,4 +18,6 @@ The red box is your workspace name, You may need it when using some cloud featur
 
 ![5](https://github.com/Kanaries/pygwalker/assets/28337703/a7b67a5b-90ce-4ff4-9b94-09aaa065b618)
 
+* [How to set your kanaries key](https://github.com/Kanaries/pygwalker/wiki/How-to-set-your-kanaries-token-in-pygwalker%3F)
+
 
