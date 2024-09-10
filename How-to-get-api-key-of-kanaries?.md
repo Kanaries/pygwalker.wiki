@@ -1,13 +1,13 @@
 ## 1. Login kanaries's official website
 
-kanaries's official website: [https://kanaries.net/home](https://kanaries.net/home).
+kanaries's official website: [https://kanaries.net](https://kanaries.net/home).
 
 ![1](https://github.com/Kanaries/pygwalker/assets/28337703/cb0db998-a8a7-4002-82b1-33e0c455becc)
 
 
 ## 2. Go user api key manager page
 
-page url: https://kanaries.net/home/portal/apikey
+page url: https://kanaries.net/portal/apikey
 
 ![2](https://github.com/Kanaries/pygwalker/assets/28337703/9627ffef-566e-4bf6-8f5d-5ad9330b88d0)
 
