@@ -1,0 +1,11 @@
+[PyGWalker Wiki](https://github.com/Kanaries/pygwalker/wiki)
+
+- [Notebook quick start](https://github.com/Kanaries/pygwalker/wiki/Notebook-quick-start)
+- [Python API reference](https://github.com/Kanaries/pygwalker/wiki/API-Reference)
+- [Chart specs and exports](https://github.com/Kanaries/pygwalker/wiki/Chart-specs-and-exports)
+- [Data sources and integrations](https://github.com/Kanaries/pygwalker/wiki/Data-sources-and-app-integrations)
+- [Streamlit](https://github.com/Kanaries/pygwalker/wiki/How-to-use-pygwalker-in-streamlit)
+- [Kaggle notebooks](https://github.com/Kanaries/pygwalker/wiki/Best-Practices-for-Using-Pygwalker-in-Kaggle)
+- [Privacy settings](https://github.com/Kanaries/pygwalker/wiki/How-to-set-your-privacy-configuration%3F)
+- [Migrating to 0.6](https://github.com/Kanaries/pygwalker/wiki/Migrating-to-0.6)
+- [FAQ](https://github.com/Kanaries/pygwalker/wiki/FAQ)

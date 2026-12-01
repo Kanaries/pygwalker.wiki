@@ -1,48 +1,22 @@
-Here are three ways to set you api key.
+### On your own computer
 
+Run `pygwalker login` in a terminal and complete the authorization in your browser. PyGWalker saves the token in its user configuration file. Restart an open notebook kernel or app to read the saved token. [Get a Kanaries API key](https://github.com/Kanaries/pygwalker/wiki/How-to-get-api-key-of-kanaries%3F)
 
-### By login-cli to login in local(recommend, pygwalker >= 0.3.20)
+### In a hosted notebook or app
 
-```bash
-pygwalker login
+Set the `KANARIES_API_KEY` environment variable through your host's secret settings before Python starts. PyGWalker reads the saved `kanaries_token` first, then falls back to the environment variable. To clear a previously saved key, run the following command and restart Python.
+
+```sh
+pygwalker config --reset kanaries_token
 ```
 
-### By invoking pygwalker conifg command(recommend)
-
-```bash
-pygwalker config --set kanaries_token=your_api_key
-```
-
-### By setting your local environment variable
-
-variable name: `KANARIES_API_KEY`
-
-* macos / linux
-
-  ```bash
-  echo 'export KANARIES_API_KEY="your api key"' >> ~/.zshrc
-  ```
-
-  or
-
-  ```bash
-  echo 'export KANARIES_API_KEY="your api key"' >> ~/. bash_profile
-  ```
-
-* windows
-
-  ```bash
-  setx KANARIES_API_KEY “<your api key>”
-  ```
-
-### By invoking pygwalker function
+If your notebook injects the environment variable after you have imported PyGWalker, set the key in the running process before opening an explorer.
 
 ```python
+import os
 from pygwalker import GlobalVarManager
 
-GlobalVarManager.set_kanaries_api_key("your api key")
+GlobalVarManager.set_kanaries_api_key(os.environ["KANARIES_API_KEY"])
 ```
 
-### Ohter
-
-About how to get kanaries token, please refer it: [How to get api key of kanaries?](https://github.com/Kanaries/pygwalker/wiki/How-to-get-api-key-of-kanaries%3F)
+This call takes effect until Python exits. Keep the token out of notebook source and output. [Token lookup and setters](https://github.com/Kanaries/pygwalker/blob/v0.5.0.3/pygwalker/services/global_var.py)

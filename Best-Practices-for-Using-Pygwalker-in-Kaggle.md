@@ -1,60 +1,27 @@
-> Pygwalker>=0.3.17
+## Keep a chart in the notebook
 
-In the Kaggle notebook, it is quite painful to have two different sessions reading and writing to the same file.
-
-In the past, users import Pygwalker to generate their charts in Kaggle. When users saved their notebooks, they found that their charts disappeared. This is because Pygwalker requires a file to save the user's chart configurations, and performing this operation smoothly in Kaggle is not possible.
-
-Below, three methods are introduced to save Pygwalker charts in a Kaggle notebook.
-
-
-***
-
-
-## Use Kanaries Cloud File(Highly Recommended)
-
-**Demo Code**
+Start with a Kaggle cell that loads a dataframe named `df`, then open the editor in an interactive session.
 
 ```python
-walker = pyg.walk(df, spec="ksf://<your_workspace_name>/<your_file_name>")
+import pygwalker as pyg
+
+walker = pyg.walk(df)
 ```
 
-**Click Save Icon To Save Your Conifg**
+Build the chart, open **Export Code**, and copy the **Python** tab into a new cell below the data-loading cell. The exported code includes the chart settings in `vis_spec`. Check that the final call uses your dataframe variable. Rerun that cell before saving a notebook version.
 
-![image](https://github.com/Kanaries/pygwalker/assets/28337703/27b1ec8f-673b-4558-9fcd-c5233d93fb40)
+PyGWalker selects its preview display when Kaggle runs the notebook in batch mode. Keeping the exported spec and workflows in the notebook lets the batch run rebuild a preview from your data. A blank call to `walk(df)` has no saved charts to preview.
 
-Click the save icon to save your chart configurations. If the save is successful, all the charts you created using Pygwalker will be displayed when you save the notebook.
+## Keep the spec as a file
 
-**How To Get Kanaries Api Key**
+With PyGWalker 0.5.0.3, point the interactive editor at a writable path.
 
-refer it: [How to get api key of kanaries?](https://github.com/Kanaries/pygwalker/wiki/How-to-get-api-key-of-kanaries%3F)
+```python
+walker = pyg.walk(df, spec="/kaggle/working/charts.json")
+```
 
-**How To Set Kanaries Api Key In Kaggle**
+Choose **Save → save spec**. Download the JSON while it is available, or keep it as a notebook output. To reproduce the chart in a fresh session, make the saved file available to that session and pass its actual path to `spec`. A fresh run that creates a new empty file at the original path will open a blank editor. [Chart specs and exports](https://github.com/Kanaries/pygwalker/wiki/Chart-specs-and-exports)
 
-![isvCEgh3PZ](https://github.com/Kanaries/pygwalker/assets/28337703/b4111d58-da5d-4921-858e-5a1eac0cb0ad)
+If you use a Kanaries cloud spec across sessions, attach a Kaggle secret named `kanaries_api_key` to the notebook and allow internet access. PyGWalker reads that secret in the interactive notebook. [Cloud spec files](https://github.com/Kanaries/pygwalker/wiki/Use-cloud-config-in-pygwalker-to-save-your-spec)
 
-![img_v3_025l_0a0b71ad-807c-42de-9447-0f23b074302g](https://github.com/Kanaries/pygwalker/assets/28337703/1758798a-e220-4071-ab9b-a327c6e7bb71)
-
-
-***
-
-
-## Use Export Code Tool In Pygwalker
-
-**1. Click Export Code Icon**
-
-![image](https://github.com/Kanaries/pygwalker/assets/28337703/d294dbb0-5cd0-44e3-94ea-f3d3d542155e)
-
-**2. Copy Code**
-
-![image](https://github.com/Kanaries/pygwalker/assets/28337703/a6f3e11a-e580-4d77-b0f4-0a4f1317c218)
-
-**3. Paste the code, run it, and then you can save your notebook.**
-
-
-
-## Use Quick Save In Kaggle
-
-![Fx6ffUoDGB](https://github.com/Kanaries/pygwalker/assets/28337703/cf9369e4-37fb-4345-8aa3-b9fddd17350f)
-
-
-
+For an example with public data, open the [Airbnb exploration notebook on Kaggle](https://www.kaggle.com/code/lxy21495892/airbnb-eda-pygwalker-demo).

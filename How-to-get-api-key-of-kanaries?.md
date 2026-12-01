@@ -1,23 +1,11 @@
-## 1. Login kanaries's official website
+A Kanaries API key authorizes operations such as publishing a chart or writing a spec to your workspace. You can explore a local dataframe without an account.
 
-kanaries's official website: [https://kanaries.net](https://kanaries.net/home).
+On a computer with a browser, run the login command in the Python environment where you use PyGWalker.
 
-![1](https://github.com/Kanaries/pygwalker/assets/28337703/cb0db998-a8a7-4002-82b1-33e0c455becc)
+```sh
+pygwalker login
+```
 
+Follow the authorization link in the terminal. After you authorize PyGWalker, the command saves the token locally and prints the associated user and workspace names. Restart an already-running notebook kernel to load it.
 
-## 2. Go user api key manager page
-
-page url: https://kanaries.net/portal/apikey
-
-![2](https://github.com/Kanaries/pygwalker/assets/28337703/9627ffef-566e-4bf6-8f5d-5ad9330b88d0)
-
-
-## Others
-
-The red box is your workspace name, You may need it when using some cloud features.
-
-![5](https://github.com/Kanaries/pygwalker/assets/28337703/a7b67a5b-90ce-4ff4-9b94-09aaa065b618)
-
-* [How to set your kanaries key](https://github.com/Kanaries/pygwalker/wiki/How-to-set-your-kanaries-token-in-pygwalker%3F)
-
-
+If you need a key for a hosted notebook or an app, sign in to Kanaries and open the API key settings for your workspace. Store the key in the environment that runs Python. [Kanaries API key settings](https://kanaries.net/analytics/settings?tab=apikey) · [Configure an existing key](https://github.com/Kanaries/pygwalker/wiki/How-to-set-your-kanaries-token-in-pygwalker%3F)

@@ -1,15 +1,9 @@
-> Updated date: 2024-07-07
-> PyGWalker version: 0.4.9
+Pass `appearance="dark"` to open the explorer in dark mode. This notebook example uses a dataframe named `df`.
 
-
-PyGWalker supports dark/light/system appearance. You can set it with parameter `appearance`:
-
-```py
+```python
 import pygwalker as pyg
-pyg.walk(dataframe, appearance='dark')
+
+walker = pyg.walk(df, appearance="dark")
 ```
 
-Lots of data visualization tools does not support dark theme, like tableau. PyGWalker can be an alternative to those tool if you prefer to use different themes
-
-## Reference
-+ [PyGWalker dark theme setting](https://docs.kanaries.net/topics/Tableau/tableau-dark-theme)
+Use `appearance="light"` for a light background or `appearance="media"` to follow the system preference. `media` is the default. The same option works with `pyg.render`, `pyg.table` and `pyg.to_html`. [Python API reference](https://github.com/Kanaries/pygwalker/wiki/API-Reference)

@@ -1,12 +1,21 @@
-### Step 1: Switch to a Geo-coordinate
-![pygwalker-coordinate system](https://github.com/Kanaries/pygwalker/assets/22167673/8518f11e-ed23-4062-b758-e22e0c4c45ef)
+A point map needs one longitude and one latitude per location. This example uses decimal degrees and a city name to identify each point.
 
-### Step 2: Specify your longitude and latitude with drag and drop
-![pygwalker-geoviz-1](https://github.com/Kanaries/pygwalker/assets/22167673/44d296cd-781c-4b1b-9862-c5f0815e56c2)
+```python
+import pandas as pd
+import pygwalker as pyg
 
-![pygwalker-geoviz-2](https://github.com/Kanaries/pygwalker/assets/22167673/a4107db7-07a6-4db9-bb28-196dc6a35cca)
+places = pd.DataFrame({
+    "city": ["Seattle", "Portland", "San Francisco"],
+    "longitude": [-122.33, -122.68, -122.42],
+    "latitude": [47.61, 45.52, 37.77],
+})
+walker = pyg.walk(places)
+```
 
+1. In the chart editor, change **Coordinate System** to **Geographic** and choose the **POI** mark for a point map.
+2. Drag `longitude` to **Longitude** and `latitude` to **Latitude**.
+3. Drag `city` to **Color** to distinguish the three locations. If the points appear on another continent, check the sign and order of the coordinates. West longitudes and south latitudes are negative.
 
-## Examples
-+ [Check an example on CoLab](https://colab.research.google.com/drive/1zB0pqkxCvtU2OhIJdUMyj6ekiluWyiNy?usp=sharing)
-+ [Check an example on Kaggle](https://www.kaggle.com/code/lxy21495892/airbnb-eda-pygwalker-demo#3-Chart%201)
+To keep the map for another session, start the editor with a local spec file and save it after assigning the fields. [Chart specs and exports](https://github.com/Kanaries/pygwalker/wiki/Chart-specs-and-exports)
+
+The [Kaggle map example](https://www.kaggle.com/code/lxy21495892/airbnb-eda-pygwalker-demo) uses Airbnb listings with geographic coordinates.

@@ -1,35 +1,20 @@
-Data painter is a new way to interact with data, it allows you to transform, clean your data with a brush tool.
+Data Painter lets you label points by brushing a chart. For example, you can mark a cluster of unusually long trips and use the label to filter the view.
 
-Online notebook tutorial: https://data-painter-tutorial.pygwalker.kanaries.io/
-
-
-## Use Painter to clean data
-
-Sometimes, there are some dirty data, like outliers, clusters in data that we want to remove, design a python script to clean them can be difficult especially when they are some complex patterns. With data painter, you can remove those data just within seconds.
-
-For any dataframe in python, we can use pyg.walk(df) to turn the dataframe into an embedded visual exploraition app in your jupyter botebook.
-
-```py
-import pygwalker as pyg
+```python
 import pandas as pd
+import pygwalker as pyg
 
-df = pd.read_csv("your data")
-df.head()
-
-walker = pyg.walk(df)
+trips = pd.DataFrame({
+    "distance_km": [2.0, 3.5, 4.0, 4.5, 11.5, 12.0],
+    "duration_min": [8.0, 13.0, 14.0, 15.0, 52.0, 55.0],
+})
+walker = pyg.walk(trips)
 ```
 
-https://github.com/Kanaries/pygwalker/assets/22167673/f6df8d5c-2e8a-43e7-9f34-7fc7c426a6d9
+1. Build a scatter plot with `distance_km` on the horizontal axis and `duration_min` on the vertical axis. Turn off aggregation to plot individual trips.
+2. Open **Painter** in the chart controls, give a palette color the label `long trip`, and brush the two points at the upper right.
+3. Save the paint edit. Use the new paint field to color the chart or filter it by label.
 
-After remove the data, you can continuely analysis the rest of the data visually in pygwalker, or you can also export the cleaned data to dataframe or even generated SQL to update your databases.
+The labels belong to the chart's computed field. To work with the filtered result in Python, use the dataframe export action in the live notebook and read `walker.last_exported_dataframe`. To reproduce the painted chart later, save its spec. [Export chart data](https://github.com/Kanaries/pygwalker/wiki/How-to-export-your-current-chart-data-to-a-dataframe%3F) · [Chart specs and exports](https://github.com/Kanaries/pygwalker/wiki/Chart-specs-and-exports)
 
-```py
-walker.last_exported_dataframe.to_csv("./save_to_a_csv_file", index=False)
-```
-
-## Use Painter to create new features/labels
-
-Sometimes, we observed some interested patterns or clusters under some metrics, it can be with insight if we can analysis how the cluster distribute in other metrics. Data painter allows you to annotate your data on flight and then you can directly analysis the new feature you create in other metrics.
-
-https://github.com/Kanaries/pygwalker/assets/22167673/a3d21b67-e9cb-4b24-b644-c015ac5a94c3
-
+The original walkthroughs show the brush in action. [Label a cluster](https://github.com/Kanaries/pygwalker/assets/22167673/a3d21b67-e9cb-4b24-b644-c015ac5a94c3) · [Filter outliers](https://github.com/Kanaries/pygwalker/assets/22167673/f6df8d5c-2e8a-43e7-9f34-7fc7c426a6d9)

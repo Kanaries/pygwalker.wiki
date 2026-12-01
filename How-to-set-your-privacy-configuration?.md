@@ -1,86 +1,30 @@
-## About privacy levels of pygwalker
+PyGWalker 0.5.0.3 defaults to `update-only`. Choose a setting before you open the explorer.
 
-Currently, there are three privacy configurations for pygwalker, default is events.
+| Setting | What it does |
+| --- | --- |
+| `update-only` | Allows the background version check. Its request contains the package name, version and a randomly generated identifier stored on your machine. |
+| `offline` | Skips the version check, hides the cloud tools and rejects remote chart specs, including `ksf://` paths and HTTP URLs. |
+| `events` | Legacy value with the same version-check behavior as `update-only`. |
 
-* **offline**: fully offline, no data is send or api is requested
-* **update-only**: only check whether this is a new version of pygwalker to update
-* **events**: share which events about which feature is used in pygwalker, it only contains events data about which feature you arrive for product optimization. No DATA YOU ANALYSIS IS SEND.
+For a local notebook, use a local dataframe or database, save specs to a local path and leave `cloud_computation` at its default of `False`. Explicit cloud operations such as publishing a dataset still involve network requests. [Version check](https://github.com/Kanaries/pygwalker/blob/v0.5.0.3/pygwalker/services/check_update.py) · [Spec loading](https://github.com/Kanaries/pygwalker/blob/v0.5.0.3/pygwalker/services/spec.py)
 
-## Using the pygwalker command line tool
+### Save the setting for future sessions
 
-This will write your privacy level into your configuration file, which will be used every time the pygwalker code is executed.
+Run this in the Python environment where you installed PyGWalker, then restart any open notebook kernel or app.
 
-### set privacy
-
-```bash
-pygwalker config --set privacy=events
+```sh
+pygwalker config --set privacy=offline
 ```
 
-### reset privacy
+To restore the default, run `pygwalker config --reset privacy`.
 
-```bash
-pygwalker config --reset privacy
-```
+### Change the setting in a running notebook
 
-### view all configurations
-
-```bash
-pygwalker config --list
-```
-
-### find more helps
-
-```bash
-pygwalker config --help
-```
-
-
-## Invoking pygwalker fucntion
-
-If you just want to temporarily change your privacy level (Only takes effect when pygwalker is currently called), you can use `GlobalVarManager` to control it.
-
-### set privacy
+Run this before creating a walker. The setting applies to subsequent walkers in the same Python process.
 
 ```python
 from pygwalker import GlobalVarManager
 
-GlobalVarManager.set_privacy("events")
-```
-
-### get current privacy
-
-```python
-from pygwalker import GlobalVarManager
-
+GlobalVarManager.set_privacy("offline")
 print(GlobalVarManager.privacy)
-```
-
-## Pygwalker config command tool
-
-```bash
-$ pygwalker config --help
-
-usage: pygwalker config [-h] [--set [key=value ...]] [--reset [key ...]] [--reset-all] [--list]
-
-Modify configuration file. (default: /Users/douding/Library/Application Support/pygwalker/config.json) 
-Available configurations:
-
-- privacy  ['offline', 'update-only', 'events'] (default: events).
-    "offline": fully offline, no data is send or api is requested
-    "update-only": only check whether this is a new version of pygwalker to update
-    "events": share which events about which feature is used in pygwalker, it only contains events data about which feature you arrive for product optimization. No DATA YOU ANALYSIS IS SEND.
-    
-- kanaries_token  ['your kanaries token'] (default: empty string).
-    your kanaries token, you can get it from https://kanaries.net.
-    refer: https://space.kanaries.net/t/how-to-get-api-key-of-kanaries.
-    by kanaries token, you can use kanaries service in pygwalker, such as share chart, share config.
-    
-
-options:
-  -h, --help            show this help message and exit
-  --set [key=value ...]
-                        Set configuration. e.g. "pygwalker config --set privacy=update-only"
-  --reset [key ...]     Reset user configuration and use default values instead. e.g. "pygwalker config --reset privacy"
-  --reset-all           Reset all user configuration and use default values instead. e.g. "pygwalker config --reset-all"
-  --list                List current used configuration.
 ```

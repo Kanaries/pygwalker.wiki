@@ -1,70 +1,33 @@
-## About Metrics Template
+The experimental `pygwalker_tools.metrics` module groups event rows by date and calculates metrics using SQL. Map the template field names to columns in your dataframe or database connector.
 
-Explore additional feature development within Pygwalker, such as the introduction of metric templates.
-
-This will save users the process of writing sql to calculate metrics, currently still in POC stage, example:
+### Count daily visitors
 
 ```python
-# Charts of retained the next day and daily new users
-# Chart components base on the altair
+import pandas as pd
+from pygwalker_tools.metrics import MetricsChart, get_metrics_datas
 
-from pygwalker.data_parsers.database_parser import Connector
-from pygwalker_tools.metrics import MetricsChart
+events = pd.DataFrame({
+    "day": pd.to_datetime(["2026-01-01", "2026-01-01", "2026-01-02"]),
+    "visitor": ["A", "A", "B"],
+})
+fields = {"date": "day", "user_id": "visitor"}
+rows = get_metrics_datas(events, "uv", fields)
+print(sorted(rows, key=lambda row: row["date"]))
 
-dataset = Connector(
-    "snowflake://user_name:passowrd@host/database",
-    """SELECT * FROM xxx"""
-)
-
-# or a dataframe
-# dataset = pd.read_csv("xxx.csv")
-
-retention = MetricsChart(
-    dataset,
-    {"date": "your_date_field", "user_id": "your_user_id_field", "user_signup_date": "your_xxx_field"},
-    params={"time_unit": "day", "time_size": 1}
-).retention()
-
-new_user_count = MetricsChart(dataset, {"date": "your_date_field", "user_id": "your_user_id_field", "user_signup_date": "your_xxx_field"}).new_user_count().properties(height=60)
-
-retention & new_user_count
+MetricsChart(events, fields).uv()
 ```
 
-## Available Metrics
+The result contains one unique visitor on each day. The last expression displays the chart in a notebook. Use the chart's `.html` property to get the HTML string.
 
-- pv: Page Views
-    - fields: ['date']
-    - dimensions: ['date']
-    - params: []
-- uv: User Views
-    - fields: ['date', 'user_id']
-    - dimensions: ['date']
-    - params: []
-- mau: Monthly Active Users
-    - fields: ['date', 'user_id']
-    - dimensions: ['date']
-    - params: []
-- retention: Retention
-    - fields: ['date', 'user_id', 'user_signup_date']
-    - dimensions: ['date']
-    - params: ['time_unit', 'time_size']
-- new_user_count: New User Count
-    - fields: ['date', 'user_id', 'user_signup_date']
-    - dimensions: ['date']
-    - params: []
-- cohort_matrix: Cohort Matrix
-    - fields: ['date', 'user_id', 'user_signup_date']
-    - dimensions: ['date', 'time_size']
-    - params: []
-- active_user_count: Active User Count
-    - fields: ['date', 'user_id']
-    - dimensions: ['date']
-    - params: ['within_active_days']
-- user_churn_rate_base_active: User Churn Rate Base Active
-    - fields: ['date', 'user_id']
-    - dimensions: ['date']
-    - params: ['within_active_days']
+### Choose a metric
 
-## Online Demo:
+| Chart method | Required field mappings | Parameters |
+| --- | --- | --- |
+| `pv()` | `date` | None |
+| `uv()`, `mau()` | `date`, `user_id` | None |
+| `new_user_count()` | `date`, `user_id`, `user_signup_date` | None |
+| `retention()` | `date`, `user_id`, `user_signup_date` | `time_unit`, `time_size` |
+| `cohort_matrix()` | `date`, `user_id`, `user_signup_date` | Generates daily retention for days 1 through 30 |
+| `active_user_count()`, `user_churn_rate_base_active()` | `date`, `user_id` | `within_active_days` |
 
-streamlit demo: [https://pygwalker-metrics-demo.streamlit.app/](https://pygwalker-metrics-demo.streamlit.app/)
+Pass parameters in the `params` dictionary when constructing `MetricsChart`. For example, `params={"time_unit": "day", "time_size": 7}` measures the share of a signup cohort that returned on day seven. [Metric definitions](https://github.com/Kanaries/pygwalker/blob/v0.5.0.3/pygwalker_tools/metrics/core.py)

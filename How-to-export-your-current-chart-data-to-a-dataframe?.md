@@ -1,19 +1,22 @@
-In pygwalker >= 0.3.16, pygwalker support this feature.
-
-### 1. run `walker = pyg.walk(df)` and drawing chart, click **export_dataframe** icon
-
-![img_v3_0258_b887cbec-0505-4730-8892-debf5c25fe6g](https://github.com/Kanaries/pygwalker/assets/28337703/d9e2a838-ef6d-4c01-8ab3-65b4d741b405)
-
-![img_v3_0258_874694e2-9e90-46e6-a736-3f11fea1ba4g](https://github.com/Kanaries/pygwalker/assets/28337703/c350222a-ee40-499d-8d01-326747201c54)
-
-
-### 2. use exported dataframe
+In a live Jupyter notebook, keep the object returned by `pyg.walk`. In this example, two East-region transactions should produce a single row totaling 140 when you group by region and sum sales.
 
 ```python
-# or use pyg.GlobalVarManager.last_exported_dataframe
-walker.last_exported_dataframe
+import pandas as pd
+import pygwalker as pyg
+
+df = pd.DataFrame({"region": ["East", "West", "East"], "sales": [100.0, 80.0, 40.0]})
+walker = pyg.walk(df)
 ```
 
-![img_v3_0258_d2b24483-903c-4cce-93f8-2eac0859c21g](https://github.com/Kanaries/pygwalker/assets/28337703/3992238f-926c-4ac4-9246-0f5d2a827126)
+1. Drag `region` to **X-Axis** and `sales` to **Y-Axis**. Choose Sum for sales.
+2. Click **export_dataframe** in the chart toolbar. Wait for the success message.
+3. In the next cell, read the pandas dataframe that the kernel just created.
 
+```python
+chart_rows = walker.last_exported_dataframe
+chart_rows
+```
 
+Before the first export, the property is `None`. Each export replaces the value for that explorer. Assign the result to a variable to keep it while you explore another grouping.
+
+If you opened the widget without assigning it to a variable, use `pyg.GlobalVarManager.last_exported_dataframe` to read the last export across explorers in the same Python process. [Chart specs and exports](https://github.com/Kanaries/pygwalker/wiki/Chart-specs-and-exports)

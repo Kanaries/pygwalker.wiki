@@ -1,37 +1,25 @@
-There are two ways to upload your dataset to kanaries cloud.
+### Upload a dataframe with its chart
 
-Of course, you can also create it directly from the kanaries cloud website.
+Open the dataframe in a notebook with `pyg.walk(df, show_cloud_tool=True)`. In the explorer's save menu, choose **upload chart**. PyGWalker uploads the dataframe as Parquet and creates a chart that uses it. The upload includes the source rows and columns, even when the chart shows an aggregate or a filtered subset. Pass only the data you intend to upload. [Chart upload steps](https://github.com/Kanaries/pygwalker/wiki/How-to-upload-your-pygwalker-charts-to-kanaries-cloud-and-share-others%3F)
 
+On 0.5.0.3, the standalone `create_cloud_dataset(df)` helper raises a `TypeError` when inferring fields for a pandas dataframe. Use the explorer upload described above for that release.
 
-## 1. Invoke functions of pygwalker
+### Register a database query
 
-### upload dataframe
+For a database accessible to Kanaries Cloud, the standalone helper accepts a `Connector` and returns a dataset ID. Set `DATABASE_URL` to a SQLAlchemy connection URL for your database and `KANARIES_API_KEY` to your workspace key. Replace the query with the fields you want to share.
 
 ```python
+import os
 from pygwalker.api.kanaries_cloud import create_cloud_dataset
-import pandas as pd
+from pygwalker.data_parsers.database_parser import Connector
 
-df = pd.read_csv("xxx.csv")
-
-create_cloud_dataset(df)
-```
-
-### upload connector
-
-It only uploads your database meta information.
-
-```python
-conn = Connector(
-    "postgresql+psycopg2://user_name:password@host:port/database",
-    "SELECT * FROM table_name"
+orders = Connector(os.environ["DATABASE_URL"], "SELECT region, revenue FROM orders")
+dataset_id = create_cloud_dataset(
+    orders,
+    name="Regional revenue",
+    is_public=False,
+    kanaries_api_key=os.environ["KANARIES_API_KEY"],
 )
-
-create_cloud_dataset(conn)
 ```
 
-
-## 2. using share feature in pygwalker UI
-
-For detail, refer it: [How to upload your pygwalker charts to kanaries cloud and share others?](https://github.com/Kanaries/pygwalker/wiki/How-to-upload-your-pygwalker-charts-to-kanaries-cloud-and-share-others%3F)
-
-The sharing feature will upload both your dataset(dataframe or connector) and chart at the same time.
+PyGWalker sends the view SQL and reuses or creates a cloud data source. When creating one, it sends the connector's URL and database type. Use a database account with access to the data you want the service to query. [Dataset upload implementation](https://github.com/Kanaries/pygwalker/blob/v0.5.0.3/pygwalker/services/cloud_service.py)
